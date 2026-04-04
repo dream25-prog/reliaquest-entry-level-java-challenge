@@ -2,58 +2,28 @@ package com.challenge.api.model;
 
 import java.time.Instant;
 import java.util.UUID;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
- * Every abstraction of an Employee should, at the bare minimum, implement this interface. Consider this a binding
- * contract for the domain model of an Employee.
+ * Domain model representing an employee managed by the API.
  */
-public interface Employee {
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class Employee {
 
-    UUID getUuid();
-
-    /**
-     * Set by either the Service or Data layer.
-     * @param uuid required non-null
-     */
-    void setUuid(UUID uuid);
-
-    String getFirstName();
-
-    void setFirstName(String name);
-
-    String getLastName();
-
-    void setLastName(String name);
-
-    String getFullName();
-
-    void setFullName(String name);
-
-    Integer getSalary();
-
-    void setSalary(Integer salary);
-
-    Integer getAge();
-
-    void setAge(Integer age);
-
-    String getJobTitle();
-
-    void setJobTitle(String jobTitle);
-
-    String getEmail();
-
-    void setEmail(String email);
-
-    Instant getContractHireDate();
-
-    void setContractHireDate(Instant date);
-
-    /**
-     * Nullable.
-     * @return null, if Employee has not been terminated.
-     */
-    Instant getContractTerminationDate();
-
-    void setContractTerminationDate(Instant date);
+    private UUID uuid;
+    private String firstName;
+    private String lastName;
+    private String fullName;
+    private Integer salary;
+    private Integer age;
+    private String jobTitle;
+    private String email;
+    private Instant contractHireDate;
+    private Instant contractTerminationDate;
 }
