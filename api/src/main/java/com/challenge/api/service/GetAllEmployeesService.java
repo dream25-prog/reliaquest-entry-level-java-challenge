@@ -1,20 +1,24 @@
 package com.challenge.api.service;
 
-import com.challenge.api.model.Employee;
-import com.challenge.api.repository.EmployeeRepository;
 import java.util.List;
+
+import com.challenge.api.model.mapper.EmployeeRequestMapper;
+import com.challenge.api.repository.EmployeeRepository;
+
+import main.java.com.challenge.api.model.response.EmployeeResponse;
+
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
+@RequiredArgsConstructor
 public class GetAllEmployeesService {
 
     private final EmployeeRepository employeeRepository;
 
-    public GetAllEmployeesService(EmployeeRepository employeeRepository) {
-        this.employeeRepository = employeeRepository;
-    }
-
-    public List<Employee> getAllEmployees() {
-        return employeeRepository.findAll();
+    public List<EmployeeResponse> getAllEmployees() {
+        return employeeRepository.findEmployees.stream
+                .map(EmployeeRequestMapper::buildResponse)
+                .toList();
     }
 }

@@ -1,24 +1,23 @@
 package com.challenge.api.service;
 
-import com.challenge.api.model.Employee;
-import com.challenge.api.repository.EmployeeRepository;
 import java.util.UUID;
-import org.springframework.http.HttpStatus;
+
+import com.challenge.api.model.mapper.EmployeeRequestMapper;
+import com.challenge.api.model.request.GetEmployeeByUuidRequest;
+import com.challenge.api.model.response.EmployeeResponse;
+import com.challenge.api.repository.EmployeeRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 @Service
+@RequiredArgsConstructor
 public class GetEmployeeByUuidService {
 
     private final EmployeeRepository employeeRepository;
 
-    public GetEmployeeByUuidService(EmployeeRepository employeeRepository) {
-        this.employeeRepository = employeeRepository;
-    }
-
-    public Employee getEmployeeByUuid(UUID uuid) {
-        return employeeRepository
-                .findByUuid(uuid)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found"));
+    public EmployeeResponse getEmployeeByUuid(GetEmployeeByUuidRequest request) {
+        return employeeRepository.findEmployeeByUuid(request.uuid)
+                .map(EmployeeRequestMapper::buildResponse)
+                .orElseThrow(() -> new ResponseStatusException(NOT_FOUND, "employee not found"));
     }
 }
